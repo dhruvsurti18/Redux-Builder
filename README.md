@@ -1,16 +1,152 @@
-# React + Vite
+📌 Redux Builder – Task Builder Application
+📖 Project Overview
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Redux Builder is a simple Task Builder Application developed using React.js and Redux Toolkit.
+This project demonstrates how global state management works in React using Redux Toolkit and the builder pattern.
 
-Currently, two official plugins are available:
+The application allows users to:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Add tasks
 
-## React Compiler
+View task list
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Delete tasks
 
-## Expanding the ESLint configuration
+All task data is managed centrally using the Redux store.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+🎯 Objectives
+
+The main objectives of this project are:
+
+To understand Redux architecture and data flow
+
+To manage global state efficiently in React
+
+To implement Redux Toolkit using builder pattern
+
+To separate UI logic and business logic
+
+🛠️ Technologies Used
+
+React.js
+
+Redux Toolkit
+
+React Redux
+
+JavaScript (ES6)
+
+HTML
+
+CSS
+
+🏗️ System Architecture
+Core Components
+
+UI Components – Handle user interaction
+
+Redux Store – Stores global application state
+
+Actions – Define what action needs to be performed
+
+Reducers – Update the state based on actions
+
+🔄 Redux Builder App Flow
+Flow Explanation
+
+User interacts with UI (Add / Delete button)
+
+UI dispatches an action
+
+Reducer handles the action using builder pattern
+
+Redux store updates the state
+
+UI automatically re-renders with updated state
+
+One-Line Flow
+UI → Dispatch Action → Reducer → Store Update → UI Re-render
+
+📂 Folder Structure
+src/
+│
+├── app/
+│   └── store.js
+│
+├── features/
+│   └── tasks/
+│       └── taskSlice.js
+│
+├── components/
+│   └── TaskList.jsx
+│
+├── App.jsx
+├── main.jsx
+└── index.css
+
+⚙️ Redux Store Configuration
+
+The Redux store is configured using configureStore() from Redux Toolkit.
+The store holds the global state of tasks.
+
+configureStore({
+  reducer: {
+    tasks: taskReducer
+  }
+})
+
+🧩 Redux Slice (Builder Pattern)
+
+createSlice() is used to create reducers and actions
+
+Builder pattern helps keep reducer logic clean
+
+Actions included:
+
+addTask
+
+deleteTask
+
+🖥️ UI Component Interaction
+
+useDispatch() is used to send actions to Redux
+
+useSelector() is used to read data from Redux store
+
+UI automatically updates when state changes
+
+✨ Features
+
+Add new task
+
+View task list
+
+Delete task
+
+Centralized state management using Redux Toolkit
+
+Clean and professional UI with red theme
+
+📸 Screenshots
+🏠 Task Builder UI
+
+<img width="1688" height="330" alt="localhost_5174_" src="https://github.com/user-attachments/assets/21e784f9-d3f1-4262-a666-b170b4f6cff9" />
+
+
+▶️ How to Run the Project
+
+Clone the repository
+
+Install dependencies
+
+npm install
+
+
+Start the application
+
+npm run dev
+
+📌 Conclusion
+
+This project successfully demonstrates how Redux Toolkit manages global state in a React application using a clean and predictable builder flow.
+The architecture ensures better maintainability, scalability, and clear separation of concerns.
